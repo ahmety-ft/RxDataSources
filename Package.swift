@@ -1,22 +1,23 @@
-// swift-tools-version:5.1
+// swift-tools-version:5.9
 
 import PackageDescription
 
 let package = Package(
   name: "RxDataSources",
   platforms: [
-    .iOS(.v9), .tvOS(.v9)
+    .iOS(.v12), .tvOS(.v12)
   ],
   products: [
     .library(name: "RxDataSources", targets: ["RxDataSources"]),
     .library(name: "RxDataSources-Dynamic", type: .dynamic, targets: ["RxDataSources"]),
-    .library(name: "Differentiator", targets: ["Differentiator"])
+    .library(name: "Differentiator", targets: ["Differentiator"]),
+    .library(name: "Differentiator-Dynamic", type: .dynamic, targets: ["Differentiator"])
   ],
   dependencies: [
-    .package(url: "https://github.com/ReactiveX/RxSwift.git", .upToNextMajor(from: "6.0.0"))
+    .package(url: "https://github.com/ahmety-ft/RxSwift.git", branch: "freetrade-dynamic")
   ],
   targets: [
-    .target(name: "RxDataSources", dependencies: ["Differentiator", "RxSwift", "RxCocoa"]),
+    .target(name: "RxDataSources", dependencies: ["Differentiator", .product(name: "RxAllDynamic", package: "RxSwift")]),
     .target(name: "Differentiator"),
     .testTarget(name: "RxDataSourcesTests", dependencies: ["RxDataSources"])
   ],
